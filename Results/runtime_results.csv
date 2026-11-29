@@ -1,77 +1,77 @@
 category,param,metric,ms
-sorting,n=200,merge sort,0.2738
-sorting,n=200,heap sort,0.0637
-sorting,n=200,quick sort,0.2191
-sorting,n=200,Python sorted (Timsort),0.0258
-sorting,n=500,merge sort,0.777
-sorting,n=500,heap sort,0.187
-sorting,n=500,quick sort,0.7392
-sorting,n=500,Python sorted (Timsort),0.0824
-sorting,n=1000,merge sort,1.7407
-sorting,n=1000,heap sort,0.4283
-sorting,n=1000,quick sort,1.5412
-sorting,n=1000,Python sorted (Timsort),0.1849
-sorting,n=2000,merge sort,3.8522
-sorting,n=2000,heap sort,1.0247
-sorting,n=2000,quick sort,3.6058
-sorting,n=2000,Python sorted (Timsort),0.419
-sorting,n=5000,merge sort,11.1536
-sorting,n=5000,heap sort,3.0352
-sorting,n=5000,quick sort,8.8541
-sorting,n=5000,Python sorted (Timsort),1.2473
-sorting,n=10000,merge sort,23.9345
-sorting,n=10000,heap sort,7.4138
-sorting,n=10000,quick sort,19.2304
-sorting,n=10000,Python sorted (Timsort),2.641
-knapsack,"n=20,W=30",DP,0.1064
-knapsack,"n=40,W=30",DP,0.2153
-knapsack,"n=80,W=30",DP,0.424
-knapsack,"n=160,W=30",DP,0.8447
-knapsack,"n=20,W=60",DP,0.2313
-knapsack,"n=40,W=60",DP,0.4753
-knapsack,"n=80,W=60",DP,0.896
-knapsack,"n=160,W=60",DP,1.7764
-knapsack,"n=20,W=120",DP,0.4697
-knapsack,"n=40,W=120",DP,0.9427
-knapsack,"n=80,W=120",DP,1.8634
-knapsack,"n=160,W=120",DP,3.7405
-knapsack,"n=20,W=60",greedy,0.0078
-knapsack,"n=40,W=60",greedy,0.0146
-knapsack,"n=80,W=60",greedy,0.0264
-knapsack,"n=160,W=60",greedy,0.0504
-graph,V=50,dijkstra_1src,0.0203
-graph,V=50,nn_tour_25,0.0303
-graph,V=50,two_opt_25,2.0884
-graph,V=100,dijkstra_1src,0.043
-graph,V=100,nn_tour_25,0.0311
-graph,V=100,two_opt_25,3.1978
-graph,V=200,dijkstra_1src,0.0873
-graph,V=200,nn_tour_25,0.0382
-graph,V=200,two_opt_25,4.104
-graph,V=400,dijkstra_1src,0.2159
-graph,V=400,nn_tour_25,0.0333
-graph,V=400,two_opt_25,4.8957
-graph,V=800,dijkstra_1src,0.4869
-graph,V=800,nn_tour_25,0.0332
-graph,V=800,two_opt_25,4.0119
-graph,V=1600,dijkstra_1src,1.0899
-graph,V=1600,nn_tour_25,0.0333
-graph,V=1600,two_opt_25,5.4567
-tsp,stops=5,brute_force,0.0983
-tsp,stops=5,nearest_neighbour,0.0029
-tsp,stops=6,brute_force,0.5741
+sorting,n=200,merge sort,0.267
+sorting,n=200,heap sort,0.0655
+sorting,n=200,quick sort,0.2182
+sorting,n=200,Python sorted (Timsort),0.0249
+sorting,n=500,merge sort,0.7691
+sorting,n=500,heap sort,0.1875
+sorting,n=500,quick sort,0.7491
+sorting,n=500,Python sorted (Timsort),0.0832
+sorting,n=1000,merge sort,1.7541
+sorting,n=1000,heap sort,0.436
+sorting,n=1000,quick sort,1.5349
+sorting,n=1000,Python sorted (Timsort),0.1871
+sorting,n=2000,merge sort,3.8245
+sorting,n=2000,heap sort,1.0008
+sorting,n=2000,quick sort,3.4012
+sorting,n=2000,Python sorted (Timsort),0.4271
+sorting,n=5000,merge sort,10.8683
+sorting,n=5000,heap sort,3.0552
+sorting,n=5000,quick sort,8.9062
+sorting,n=5000,Python sorted (Timsort),1.2678
+sorting,n=10000,merge sort,24.0389
+sorting,n=10000,heap sort,7.274
+sorting,n=10000,quick sort,19.4389
+sorting,n=10000,Python sorted (Timsort),2.8403
+knapsack,"n=20,W=30",DP,0.1043
+knapsack,"n=40,W=30",DP,0.2232
+knapsack,"n=80,W=30",DP,0.4242
+knapsack,"n=160,W=30",DP,0.8521
+knapsack,"n=20,W=60",DP,0.227
+knapsack,"n=40,W=60",DP,0.4676
+knapsack,"n=80,W=60",DP,0.9018
+knapsack,"n=160,W=60",DP,1.7913
+knapsack,"n=20,W=120",DP,0.4722
+knapsack,"n=40,W=120",DP,0.9451
+knapsack,"n=80,W=120",DP,1.891
+knapsack,"n=160,W=120",DP,3.7593
+knapsack,"n=20,W=60",greedy,0.0082
+knapsack,"n=40,W=60",greedy,0.0151
+knapsack,"n=80,W=60",greedy,0.0265
+knapsack,"n=160,W=60",greedy,0.0525
+graph,V=50,dijkstra_1src,0.0211
+graph,V=50,nn_tour_25,0.0325
+graph,V=50,two_opt_25,2.4206
+graph,V=100,dijkstra_1src,0.0428
+graph,V=100,nn_tour_25,0.0332
+graph,V=100,two_opt_25,3.2365
+graph,V=200,dijkstra_1src,0.0891
+graph,V=200,nn_tour_25,0.0308
+graph,V=200,two_opt_25,3.1461
+graph,V=400,dijkstra_1src,0.211
+graph,V=400,nn_tour_25,0.0415
+graph,V=400,two_opt_25,5.018
+graph,V=800,dijkstra_1src,0.4691
+graph,V=800,nn_tour_25,0.0352
+graph,V=800,two_opt_25,3.8252
+graph,V=1600,dijkstra_1src,1.0532
+graph,V=1600,nn_tour_25,0.0352
+graph,V=1600,two_opt_25,5.1095
+tsp,stops=5,brute_force,0.1018
+tsp,stops=5,nearest_neighbour,0.0028
+tsp,stops=6,brute_force,0.5662
 tsp,stops=6,nearest_neighbour,0.0035
-tsp,stops=7,brute_force,4.1685
-tsp,stops=7,nearest_neighbour,0.0042
-tsp,stops=8,brute_force,34.8307
-tsp,stops=8,nearest_neighbour,0.0052
-tsp,stops=9,brute_force,332.3688
-tsp,stops=9,nearest_neighbour,0.007
-pipeline,small,sort,0.0339
-pipeline,small,knapsack,0.1624
-pipeline,small,route,0.1397
-pipeline,large,sort,1.5
-pipeline,large,knapsack,6.0164
-pipeline,large,route,5.379
-pipeline,large_cached,route,2.4672
-pipeline,large_2opt,route,7.4052
+tsp,stops=7,brute_force,4.1056
+tsp,stops=7,nearest_neighbour,0.0044
+tsp,stops=8,brute_force,34.5658
+tsp,stops=8,nearest_neighbour,0.0053
+tsp,stops=9,brute_force,334.5877
+tsp,stops=9,nearest_neighbour,0.0057
+pipeline,small,sort,0.0305
+pipeline,small,knapsack,0.1579
+pipeline,small,route,0.1311
+pipeline,large,sort,1.4591
+pipeline,large,knapsack,6.028
+pipeline,large,route,5.2712
+pipeline,large_cached,route,2.3831
+pipeline,large_2opt,route,7.3578
