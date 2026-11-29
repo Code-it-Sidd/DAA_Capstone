@@ -1,0 +1,77 @@
+category,param,metric,ms
+sorting,n=200,merge sort,0.273
+sorting,n=200,heap sort,0.0666
+sorting,n=200,quick sort,0.2219
+sorting,n=200,Python sorted (Timsort),0.0253
+sorting,n=500,merge sort,0.7654
+sorting,n=500,heap sort,0.2067
+sorting,n=500,quick sort,0.7325
+sorting,n=500,Python sorted (Timsort),0.0837
+sorting,n=1000,merge sort,1.7163
+sorting,n=1000,heap sort,0.4233
+sorting,n=1000,quick sort,1.5701
+sorting,n=1000,Python sorted (Timsort),0.1871
+sorting,n=2000,merge sort,3.8443
+sorting,n=2000,heap sort,1.0127
+sorting,n=2000,quick sort,3.3817
+sorting,n=2000,Python sorted (Timsort),0.4267
+sorting,n=5000,merge sort,10.882
+sorting,n=5000,heap sort,3.1689
+sorting,n=5000,quick sort,9.0196
+sorting,n=5000,Python sorted (Timsort),1.2816
+sorting,n=10000,merge sort,24.2014
+sorting,n=10000,heap sort,7.5937
+sorting,n=10000,quick sort,19.8373
+sorting,n=10000,Python sorted (Timsort),2.9059
+knapsack,"n=20,W=30",DP,0.1037
+knapsack,"n=40,W=30",DP,0.216
+knapsack,"n=80,W=30",DP,0.4234
+knapsack,"n=160,W=30",DP,0.8397
+knapsack,"n=20,W=60",DP,0.2242
+knapsack,"n=40,W=60",DP,0.4587
+knapsack,"n=80,W=60",DP,0.8947
+knapsack,"n=160,W=60",DP,1.7954
+knapsack,"n=20,W=120",DP,0.4865
+knapsack,"n=40,W=120",DP,0.9483
+knapsack,"n=80,W=120",DP,1.9356
+knapsack,"n=160,W=120",DP,3.6566
+knapsack,"n=20,W=60",greedy,0.0077
+knapsack,"n=40,W=60",greedy,0.0146
+knapsack,"n=80,W=60",greedy,0.0265
+knapsack,"n=160,W=60",greedy,0.0515
+graph,V=50,dijkstra_1src,0.0201
+graph,V=50,nn_tour_25,0.0319
+graph,V=50,two_opt_25,2.1456
+graph,V=100,dijkstra_1src,0.0424
+graph,V=100,nn_tour_25,0.0318
+graph,V=100,two_opt_25,3.3393
+graph,V=200,dijkstra_1src,0.09
+graph,V=200,nn_tour_25,0.0328
+graph,V=200,two_opt_25,3.239
+graph,V=400,dijkstra_1src,0.2109
+graph,V=400,nn_tour_25,0.0319
+graph,V=400,two_opt_25,4.9573
+graph,V=800,dijkstra_1src,0.5064
+graph,V=800,nn_tour_25,0.0339
+graph,V=800,two_opt_25,3.8854
+graph,V=1600,dijkstra_1src,1.0355
+graph,V=1600,nn_tour_25,0.0364
+graph,V=1600,two_opt_25,5.5495
+tsp,stops=5,brute_force,0.1015
+tsp,stops=5,nearest_neighbour,0.0031
+tsp,stops=6,brute_force,0.593
+tsp,stops=6,nearest_neighbour,0.0036
+tsp,stops=7,brute_force,4.2898
+tsp,stops=7,nearest_neighbour,0.0042
+tsp,stops=8,brute_force,36.5006
+tsp,stops=8,nearest_neighbour,0.0052
+tsp,stops=9,brute_force,342.7061
+tsp,stops=9,nearest_neighbour,0.0061
+pipeline,small,sort,0.0364
+pipeline,small,knapsack,0.1606
+pipeline,small,route,0.1445
+pipeline,large,sort,2.0287
+pipeline,large,knapsack,6.1536
+pipeline,large,route,5.4557
+pipeline,large_cached,route,2.4861
+pipeline,large_2opt,route,7.5243
