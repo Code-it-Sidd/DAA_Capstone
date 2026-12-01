@@ -78,6 +78,20 @@ class TestCourierPlanner(unittest.TestCase):
         trips, _ = plan_all_trips(g, 0, ps, 20)
         self.assertEqual([p.pid for t in trips for p in t["parcels"]], [2])
 
+    def test_dynamic_random_mode(self):
+        import io
+        from contextlib import redirect_stdout
+        import main as app
+
+        buf1, buf2 = io.StringIO(), io.StringIO()
+        with redirect_stdout(buf1):
+            t1, _ = app.main(["random", "--parcels", "16", "--nodes", "10", "--capacity", "30", "--seed", "101", "--improve"])
+        with redirect_stdout(buf2):
+            t2, _ = app.main(["random", "--parcels", "16", "--nodes", "10", "--capacity", "30", "--seed", "202", "--improve"])
+        self.assertEqual(sorted(p.pid for t in t1 for p in t["parcels"]), list(range(1, 17)))
+        self.assertEqual(sorted(p.pid for t in t2 for p in t["parcels"]), list(range(1, 17)))
+        self.assertNotEqual([t["order"] for t in t1], [t["order"] for t in t2])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
