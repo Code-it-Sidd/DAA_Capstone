@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini-Courier Planner Demo</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #fafafa;
+    color: #222222;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.45;
+  }
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    padding: 20px 24px;
+  }
+  header {
+    border-bottom: 1px solid #dddddd;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0;
+    font-weight: 600;
+    color: #111111;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: #666666;
+  }
+  h2 {
+    font-size: 15px;
+    margin: 0 0 10px 0;
+    color: #111111;
+    border-bottom: 1px solid #eeeeee;
+    padding-bottom: 5px;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    background: #f5f5f5;
+    border: 1px solid #e0e0e0;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    color: #444444;
+  }
+  .field input, .field select {
+    padding: 6px 8px;
+    border: 1px solid #cccccc;
+    background: #ffffff;
+    color: #222222;
+    font-size: 13px;
+    min-width: 100px;
+  }
+  .check-field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    padding-bottom: 6px;
+    color: #333333;
+  }
+  button {
+    padding: 7px 14px;
+    border: 1px solid #333333;
+    background: #222222;
+    color: #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: #ffffff;
+    color: #222222;
+    border-color: #aaaaaa;
+  }
+  button:hover { opacity: 0.9; }
+
+  .custom-box {
+    display: none;
+    border: 1px solid #e0e0e0;
+    background: #fafafa;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+  }
+  .custom-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+    margin-bottom: 10px;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .card {
+    border: 1px solid #e0e0e0;
+    background: #fafafa;
+    padding: 10px 12px;
+  }
+  .card .label {
+    font-size: 11px;
+    color: #666666;
+    text-transform: uppercase;
+  }
+  .card .value {
+    font-size: 18px;
+    font-weight: 600;
+    color: #111111;
+    margin-top: 3px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 820px) {
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+  .panel {
+    border: 1px solid #e2e2e2;
+    padding: 12px 14px;
+    background: #ffffff;
+  }
+  .trip-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  canvas {
+    width: 100%;
+    height: 320px;
+    border: 1px solid #e5e5e5;
+    background: #fcfcfc;
+    display: block;
+  }
+  .route-info {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #333333;
+    background: #f7f7f7;
+    padding: 8px 10px;
+    border: 1px solid #e5e5e5;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    padding: 6px 8px;
+    border-bottom: 1px solid #eeeeee;
+    text-align: left;
+  }
+  th {
+    background: #f3f3f3;
+    color: #222222;
+    font-weight: 600;
+  }
+  .table-wrap {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eeeeee;
+  }
+  .num { text-align: right; }
+  .mono { font-family: Consolas, monospace; font-size: 12px; }
+  .tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border: 1px solid #cccccc;
+    background: #f4f4f4;
+    font-size: 11px;
+    color: #333333;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Mini-Courier Planner</h1>
+      <div class="subtitle">Merge Sort prioritization, 0/1 Knapsack DP packing, Dijkstra shortest paths, and Nearest-Neighbour TSP</div>
+    </div>
+    <div class="subtitle" id="statusText">Ready</div>
+  </header>
+
+  <div class="controls">
+    <div class="field">
+      <label for="mode">Dataset Mode</label>
+      <select id="mode">
+        <option value="random">Dynamic Random</option>
+        <option value="small" selected>Small Preset (15 parcels)</option>
+        <option value="large">Large Preset (150 parcels)</option>
+        <option value="custom">Custom Parcels</option>
+      </select>
+    </div>
+    <div class="field" id="parcelsField">
+      <label for="parcelsCount">Parcels</label>
+      <input id="parcelsCount" type="number" min="1" max="300" value="18">
+    </div>
+    <div class="field" id="nodesField">
+      <label for="nodesCount">Graph Nodes</label>
+      <input id="nodesCount" type="number" min="3" max="150" value="12">
+    </div>
+    <div class="field">
+      <label for="capacity">Van Capacity (kg)</label>
+      <input id="capacity" type="number" min="5" max="500" value="30">
+    </div>
+    <label class="check-field">
+      <input id="improve" type="checkbox">
+      Apply 2-opt
+    </label>
+    <button id="runBtn" type="button">Generate Plan</button>
+  </div>
+
+  <div class="custom-box" id="customBox">
+    <h2>Custom Parcels</h2>
+    <div class="custom-form">
+      <div class="field">
+        <label for="cDest">Destination Node (1+)</label>
+        <input id="cDest" type="number" min="1" value="2">
+      </div>
+      <div class="field">
+        <label for="cWeight">Weight (kg)</label>
+        <input id="cWeight" type="number" min="1" value="5">
+      </div>
+      <div class="field">
+        <label for="cPrio">Priority (1-5)</label>
+        <input id="cPrio" type="number" min="1" max="5" value="4">
+      </div>
+      <div class="field">
+        <label for="cDeadline">Deadline (hours)</label>
+        <input id="cDeadline" type="number" min="0.5" step="0.5" value="3.0">
+      </div>
+      <button id="addParcelBtn" type="button" class="secondary">Add Parcel</button>
+      <button id="clearParcelsBtn" type="button" class="secondary">Clear</button>
+    </div>
+    <div class="mono" id="customList"></div>
+  </div>
+
+  <div class="summary" id="summaryCards"></div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div class="trip-bar">
+        <h2 style="margin:0;border:none;padding:0;">Delivery Route Map</h2>
+        <div>
+          <label for="tripSelect" style="font-size:12px;color:#555;">Trip:</label>
+          <select id="tripSelect"></select>
+        </div>
+      </div>
+      <canvas id="routeCanvas" width="520" height="320"></canvas>
+      <div class="route-info" id="routeInfo"></div>
+    </div>
+
+    <div class="panel">
+      <h2>Shortest Paths from Depot (Dijkstra)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Stop</th><th class="num">Distance</th><th>Shortest Path</th></tr>
+          </thead>
+          <tbody id="pathsBody"></tbody>
+        </table>
+      </div>
+      <div class="route-info" id="knapsackInfo" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <h2>About Parcels (Sorted by Deadline &amp; Priority)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Dest</th><th class="num">Weight</th><th class="num">Priority</th><th class="num">Deadline</th><th class="num">Value</th><th>Trip</th></tr>
+          </thead>
+          <tbody id="parcelsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>All Trips &amp; Packing Summary</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Trip</th><th>Parcels</th><th class="num">Load</th><th class="num">Value</th><th class="num">Distance</th></tr>
+          </thead>
+          <tbody id="tripsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const modeEl = document.getElementById("mode");
+const parcelsField = document.getElementById("parcelsField");
+const nodesField = document.getElementById("nodesField");
+const parcelsCountEl = document.getElementById("parcelsCount");
+const nodesCountEl = document.getElementById("nodesCount");
+const capacityEl = document.getElementById("capacity");
+const improveEl = document.getElementById("improve");
+const customBox = document.getElementById("customBox");
+const tripSelectEl = document.getElementById("tripSelect");
+const statusText = document.getElementById("statusText");
+
+let customParcels = [
+  { dest: 2, weight: 6, priority: 5, deadline: 2.0 },
+  { dest: 5, weight: 8, priority: 3, deadline: 4.5 },
+  { dest: 3, weight: 4, priority: 4, deadline: 3.0 },
+  { dest: 7, weight: 9, priority: 2, deadline: 7.0 },
+  { dest: 4, weight: 5, priority: 5, deadline: 1.5 }
+];
+let currentPlan = null;
+
+function renderCustomList() {
+  const el = document.getElementById("customList");
+  if (!customParcels.length) {
+    el.textContent = "No custom parcels added yet (will auto-generate if empty).";
+    return;
+  }
+  el.textContent = customParcels
+    .map((p, i) => `#${i + 1}[dest=${p.dest}, ${p.weight}kg, prio=${p.priority}, dl=${p.deadline}h]`)
+    .join("  |  ");
+}
+
+function updateModeFields() {
+  const m = modeEl.value;
+  parcelsField.style.display = m === "random" ? "flex" : "none";
+  nodesField.style.display = (m === "random" || m === "custom") ? "flex" : "none";
+  customBox.style.display = m === "custom" ? "block" : "none";
+  if (m === "small") capacityEl.value = 30;
+  if (m === "large") capacityEl.value = 60;
+  if (m === "random") capacityEl.value = 35;
+  if (m === "custom") capacityEl.value = 20;
+}
+
+modeEl.addEventListener("change", () => {
+  updateModeFields();
+  runPlan();
+});
+
+document.getElementById("addParcelBtn").addEventListener("click", () => {
+  const nNodes = Math.max(3, parseInt(nodesCountEl.value || "12", 10));
+  const dest = Math.max(1, Math.min(nNodes - 1, parseInt(document.getElementById("cDest").value || "1", 10)));
+  const weight = Math.max(1, parseInt(document.getElementById("cWeight").value || "1", 10));
+  const priority = Math.max(1, Math.min(5, parseInt(document.getElementById("cPrio").value || "3", 10)));
+  const deadline = Math.max(0.5, parseFloat(document.getElementById("cDeadline").value || "5"));
+  customParcels.push({ dest, weight, priority, deadline });
+  renderCustomList();
+});
+
+document.getElementById("clearParcelsBtn").addEventListener("click", () => {
+  customParcels = [];
+  renderCustomList();
+});
+
+document.getElementById("runBtn").addEventListener("click", runPlan);
+tripSelectEl.addEventListener("change", () => renderSelectedTrip());
+
+async function runPlan() {
+  statusText.textContent = "Planning...";
+  const payload = {
+    mode: modeEl.value,
+    parcels: modeEl.value === "custom" ? customParcels : parseInt(parcelsCountEl.value || "18", 10),
+    nodes: parseInt(nodesCountEl.value || "12", 10),
+    capacity: parseInt(capacityEl.value || "30", 10),
+    improve: improveEl.checked
+  };
+  try {
+    const res = await fetch("/api/plan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Request failed");
+    currentPlan = data;
+    renderPlan(data);
+    statusText.textContent = data.seed ? `Seed: ${data.seed}` : `Dataset: ${data.mode}`;
+  } catch (err) {
+    statusText.textContent = `Error: ${err.message}`;
+  }
+}
+
+function renderPlan(data) {
+  const cards = [
+    ["Parcels Delivered", `${data.delivered_count} / ${data.parcel_count}`],
+    ["Total Trips", data.trips.length],
+    ["Total Distance", `${data.total_distance_km} km`],
+    ["Graph Size", `${data.node_count} nodes`],
+    ["Stage Time", `${(data.timings_ms.sort + data.timings_ms.knapsack + data.timings_ms.route).toFixed(2)} ms`]
+  ];
+  document.getElementById("summaryCards").innerHTML = cards
+    .map(([l, v]) => `<div class="card"><div class="label">${l}</div><div class="value">${v}</div></div>`)
+    .join("");
+
+  document.getElementById("knapsackInfo").innerHTML =
+    `<strong>Trip 1 Knapsack:</strong> DP value = <strong>${data.dp_trip1_value}</strong> vs Greedy = ${data.greedy_trip1_value} ` +
+    `(+${data.dp_trip1_value - data.greedy_trip1_value}) &nbsp;|&nbsp; Selected IDs: <span class="mono">[${data.dp_trip1_parcels.join(", ")}]</span>`;
+
+  document.getElementById("parcelsBody").innerHTML = data.parcels.map(p => `
+    <tr>
+      <td>P${p.pid}</td>
+      <td>Node ${p.dest}</td>
+      <td class="num">${p.weight} kg</td>
+      <td class="num">${p.priority}</td>
+      <td class="num">${p.deadline} h</td>
+      <td class="num">${p.value}</td>
+      <td>${p.trip ? `<span class="tag">Trip ${p.trip}</span>` : `<span class="tag">Skipped</span>`}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("tripsBody").innerHTML = data.trips.map(t => `
+    <tr>
+      <td>Trip ${t.trip_no}</td>
+      <td class="mono">[${t.parcel_ids.join(", ")}]</td>
+      <td class="num">${t.load_kg}/${t.capacity_kg} kg</td>
+      <td class="num">${t.value}</td>
+      <td class="num">${t.length_km} km</td>
+    </tr>
+  `).join("");
+
+  tripSelectEl.innerHTML = data.trips
+    .map(t => `<option value="${t.trip_no - 1}">Trip ${t.trip_no} (${t.length_km} km)</option>`)
+    .join("");
+
+  renderSelectedTrip();
+}
+
+function renderSelectedTrip() {
+  if (!currentPlan || !currentPlan.trips.length) return;
+  const idx = parseInt(tripSelectEl.value || "0", 10);
+  const tr = currentPlan.trips[idx];
+
+  document.getElementById("pathsBody").innerHTML = tr.shortest_paths.map(sp => `
+    <tr>
+      <td>Node ${sp.to}</td>
+      <td class="num">${sp.distance_km} km</td>
+      <td class="mono">${sp.path.join(" -> ")}</td>
+    </tr>
+  `).join("");
+
+  document.getElementById("routeInfo").innerHTML =
+    `<strong>Delivery Order:</strong> <span class="mono">${tr.order.join(" -> ")}</span><br>` +
+    `<strong>Road Walk:</strong> <span class="mono">${tr.walk.join(" -> ")}</span><br>` +
+    `<strong>NN Distance:</strong> ${tr.nn_length_km} km &nbsp;|&nbsp; <strong>With 2-opt:</strong> ${tr.two_opt_length_km} km`;
+
+  drawMap(currentPlan.graph, tr, currentPlan.depot);
+}
+
+function drawMap(graph, trip, depot) {
+  const canvas = document.getElementById("routeCanvas");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const nodes = {};
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of graph.nodes) {
+    nodes[n.id] = n;
+    minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+  }
+  const pad = 28;
+  const spanX = Math.max(1, maxX - minX);
+  const spanY = Math.max(1, maxY - minY);
+  const px = x => pad + ((x - minX) / spanX) * (w - pad * 2);
+  const py = y => h - pad - ((y - minY) / spanY) * (h - pad * 2);
+
+  ctx.strokeStyle = "#dcdcdc";
+  ctx.lineWidth = 1;
+  for (const e of graph.edges) {
+    const a = nodes[e.u], b = nodes[e.v];
+    if (!a || !b) continue;
+    ctx.beginPath();
+    ctx.moveTo(px(a.x), py(a.y));
+    ctx.lineTo(px(b.x), py(b.y));
+    ctx.stroke();
+  }
+
+  ctx.strokeStyle = "#222222";
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  trip.walk.forEach((id, i) => {
+    const n = nodes[id];
+    if (!n) return;
+    if (i === 0) ctx.moveTo(px(n.x), py(n.y));
+    else ctx.lineTo(px(n.x), py(n.y));
+  });
+  ctx.stroke();
+
+  const stops = trip.order.slice(1, -1);
+  stops.forEach((id, i) => {
+    const n = nodes[id];
+    if (!n) return;
+    const x = px(n.x), y = py(n.y);
+    ctx.fillStyle = "#555555";
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 10px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(String(i + 1), x, y);
+  });
+
+  const dNode = nodes[depot];
+  if (dNode) {
+    const x = px(dNode.x), y = py(dNode.y);
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(x - 10, y - 10, 20, 20);
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 11px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("D", x, y);
+  }
+}
+
+updateModeFields();
+renderCustomList();
+runPlan();
+</script>
+</body>
+</html>
